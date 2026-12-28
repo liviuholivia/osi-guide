@@ -22,7 +22,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}
-button{min-height:44px;cursor:pointer}
+button{min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:end;margin:10px 0 26px}
 h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;margin:0 0 14px;font-weight:900;letter-spacing:-.03em}
@@ -245,11 +245,11 @@ var LAYERS=[
   ["22 / TCP","SSH / SFTP","ניהול והעברת קבצים מוצפנת"],
   ["23 / TCP","Telnet","ניהול ישן ולא מוצפן"],
   ["25 / 587 / TCP","SMTP","25 בין שרתים, 587 שליחה מהלקוח"],
-  ["110 / 995","POP3 / POP3S","הורדת דואר"],
-  ["143 / 993","IMAP / IMAPS","דואר מסונכרן עם השרת"],
+  ["110 / 995 / TCP","POP3 / POP3S","הורדת דואר"],
+  ["143 / 993 / TCP","IMAP / IMAPS","דואר מסונכרן עם השרת"],
   ["123 / UDP","NTP","סנכרון שעון"],
   ["161–162 / UDP","SNMP","161 שאילתות, 162 התראות Trap"],
-  ["389 / 636","LDAP / LDAPS","Active Directory"],
+  ["389 / 636 / TCP","LDAP / LDAPS","Active Directory"],
   ["445 / TCP","SMB","שיתופי קבצים Windows"],
   ["3389 / TCP+UDP","RDP","שולחן עבודה מרוחק"],
   ["5060 / 5061","SIP / SIPS","טלפוניית IP"]
@@ -269,10 +269,10 @@ var LAYERS=[
  n:6,he:"שכבת ההצגה",en:"Presentation Layer",pdu:"Data",color:"#1d4ed8",cls:"l6",
  short:"מתרגמת, דוחסת ומצפינה את המידע כדי ששני הצדדים יבינו אותו באותה צורה.",
  overview:"שכבה 6 אחראית על צורת המידע: קידוד תווים, פורמט קבצים, דחיסה והצפנה. היא מוודאת שמה שמחשב אחד שולח, המחשב השני יודע לפרש נכון — גם אם מערכות ההפעלה והפורמטים שונים. בעולם האמיתי TLS, שמצפין את רוב האינטרנט, יושב כאן ובין שכבה 5 ל־7.",
- addr:"אין כתובת — פורמט וקידוד",unit:"Data",
+ addr:"אין מיעון — פורמט וקידוד",unit:"Data",
  rules:[
   "<b>תרגום פורמטים:</b> ASCII מול UTF-8 מול EBCDIC, תמונות JPEG/PNG, וידאו MPEG, קול MP3.",
-  "<b>הצפנה ופענוח:</b> TLS מצפין בתחילת החיבור עם מפתח סימטרי, אחרי אימות תעודה ומפתח ציבורי.",
+  "<b>הצפנה ואבטחה:</b> TLS מצפין בתחילת החיבור עם מפתח סימטרי, אחרי אימות תעודה ומפתח ציבורי.",
   "<b>דחיסה:</b> gzip ו־Brotli מקטינים דפי אינטרנט לפני השליחה כדי לחסוך זמן ורוחב פס.",
   "<b>סריאליזציה:</b> JSON, XML, Protobuf, ASN.1 ו־XDR הופכים אובייקטים בזיכרון לרצף בייטים לשליחה.",
   "<b>אין פורטים משלה:</b> ההצפנה רוכבת על פורט השירות — HTTPS על 443, LDAPS על 636."
@@ -292,7 +292,7 @@ var LAYERS=[
   ["636 / TCP","LDAPS","LDAP מוצפן"],
   ["993 / TCP","IMAPS","IMAP מוצפן"],
   ["995 / TCP","POP3S","POP3 מוצפן"],
-  ["—","אין פורט עצמאי","הפורט שייך לשירות שמעל"]
+  ["—","ללא מספר משלה","הפורט שייך לשירות שמעל"]
  ],
  devices:["TLS Terminator / Load Balancer","Proxy שמפענח ובודק תוכן","שרת עם תעודת SSL","מערכת DLP לבדיקת תוכן"],
  example:"בפתיחת אתר HTTPS הדפדפן והשרת מבצעים TLS Handshake: השרת מציג תעודה, הדפדפן מאמת שהיא תקפה וחתומה על ידי רשות מוכרת, ושני הצדדים מסכימים על מפתח הצפנה. מאותו רגע כל התוכן מוצפן, וגם מי שמאזין באמצע רואה רק רעש.",
@@ -375,7 +375,7 @@ var LAYERS=[
   ["3306 / 5432","MySQL / PostgreSQL","מסדי נתונים"],
   ["5060 / 16384+","SIP / RTP","איתות וקול VoIP"]
  ],
- devices:["חומת אש Stateful","Load Balancer שכבה 4","NAT / PAT בראוטר הביתי","שרת Proxy"],
+ devices:["חומת אש Stateful (Firewall)","Load Balancer שכבה 4","NAT / PAT בראוטר הביתי","שרת Proxy"],
  example:"דפדפן פותח חיבור TCP מהפורט הזמני 52341 אל פורט 443 בשרת. כל מקטע ממוספר; אם מקטע 5 אבד בדרך, המקבל לא מאשר אותו והשולח שולח אותו שוב. כך הדף מגיע שלם ובסדר, גם אם החבילות עברו דרכים שונות באינטרנט.",
  faults:[
   "Connection Refused — הפורט סגור או השירות לא רץ.",
@@ -410,14 +410,14 @@ var LAYERS=[
   ["ARP","גבול שכבה 2/3: מתרגם IP ל־MAC ברשת המקומית."]
  ],
  ports:[
-  ["אין פורטים","IP לא מכיר פורטים","פורטים שייכים לשכבה 4"],
+  ["אין פורטים","מיעון IP בלבד","פורטים שייכים לשכבה 4"],
   ["ICMP = 1","מספר פרוטוקול","לא פורט — שדה Protocol בכותרת IP"],
   ["TCP = 6 · UDP = 17","מספרי פרוטוקול","כך IP יודע למי למסור למעלה"],
   ["GRE = 47 · ESP = 50","מנהרות","גם הם מספרי פרוטוקול"],
   ["OSPF = 89","ניתוב","פרוטוקול 89 בכותרת IP"],
   ["179 / TCP","BGP","החריג: ניתוב מעל TCP"]
  ],
- devices:["ראוטר / נתב","מתג שכבה 3 (L3 Switch)","חומת אש","ONT / מודם במצב Router"],
+ devices:["ראוטר / נתב","מתג שכבה 3 (L3 Switch)","חומת אש (Firewall)","ONT / מודם במצב Router"],
  example:"מחשב 192.168.1.10 שולח חבילה ל־8.8.8.8. הוא רואה שהיעד לא ברשת שלו, אז שולח לשער 192.168.1.1. הראוטר הביתי עושה NAT לכתובת הציבורית, ונתבי הספק מעבירים את החבילה קפיצה אחר קפיצה עד היעד — כל נתב מוריד TTL ובוחר צעד הבא.",
  faults:[
   "אין אינטרנט אבל יש רשת מקומית — שער שגוי או חסר.",
@@ -437,7 +437,7 @@ var LAYERS=[
  rules:[
   "<b>מיעון פיזי:</b> לכל כרטיס רשת MAC ייחודי, למשל AA:BB:CC:DD:EE:FF. חצי ראשון יצרן, חצי שני מספר סידורי.",
   "<b>למידת מתג:</b> המתג לומד איזה MAC נמצא על איזה פורט ובונה טבלת MAC; יעד לא מוכר נשלח לכל הפורטים.",
-  "<b>Broadcast:</b> כתובת FF:FF:FF:FF:FF:FF מגיעה לכולם ברשת — כך ARP ו־DHCP מתחילים.",
+  "<b>Unicast / Multicast / Broadcast:</b> Unicast למכשיר אחד, Multicast לקבוצה, ו־Broadcast בכתובת FF:FF:FF:FF:FF:FF לכולם ברשת — כך ARP ו־DHCP מתחילים.",
   "<b>בדיקת שגיאות:</b> FCS/CRC בסוף המסגרת מזהה פגיעה; מסגרת פגומה נזרקת בשקט.",
   "<b>VLAN:</b> תקן 802.1Q מחלק מתג אחד לרשתות לוגיות נפרדות עם תגית מספרית.",
   "<b>מניעת לולאות:</b> STP/RSTP חוסם מסלולים כפולים כדי למנוע סופת Broadcast."
@@ -445,6 +445,7 @@ var LAYERS=[
  protocols:[
   ["Ethernet — 802.3","רשת קווית: מסגרות, MAC, מהירויות 100M עד 400G."],
   ["Wi-Fi — 802.11","רשת אלחוטית: CSMA/CA, הצפנת WPA2/WPA3, שיוך לנקודת גישה."],
+  ["Bluetooth — 802.15.1","רשת אישית קצרת טווח ב־2.4 GHz לאוזניות, שעונים ומקלדות; BLE חוסך סוללה."],
   ["ARP","שאלה ב־Broadcast: “למי שייך ה־IP הזה?” והתשובה נותנת MAC."],
   ["802.1Q VLAN","תיוג מסגרות לרשתות וירטואליות נפרדות."],
   ["STP / RSTP — 802.1D/w","מניעת לולאות במתגים."],
@@ -453,7 +454,7 @@ var LAYERS=[
   ["802.1X","אימות מכשיר/משתמש לפני כניסה לרשת הארגונית."]
  ],
  ports:[
-  ["אין פורטי TCP/UDP","שכבה 2 לא מכירה פורטים","כאן יש פורטים פיזיים של מתג"],
+  ["אין פורטי TCP/UDP","מיעון MAC בלבד","כאן יש פורטים פיזיים של מתג"],
   ["EtherType 0x0800","IPv4 בתוך המסגרת","שדה סוג בכותרת Ethernet"],
   ["EtherType 0x86DD","IPv6","שדה סוג"],
   ["EtherType 0x0806","ARP","שדה סוג"],
@@ -476,7 +477,7 @@ var LAYERS=[
  n:1,he:"השכבה הפיזית",en:"Physical Layer",pdu:"Bits",color:"#be123c",cls:"l1",
  short:"הביטים עצמם: כבלים, סיבים, גלי רדיו, אותות חשמליים ואור.",
  overview:"שכבה 1 היא העולם האמיתי: נחושת, זכוכית ואוויר. כאן ביטים הופכים למתחים חשמליים בכבל רשת, לפולסי אור בסיב אופטי או לגלי רדיו ב־Wi-Fi. השכבה מגדירה מחברים, כבלים, מהירויות, מרחקים, קידוד אותות ועוצמות שידור. אם אין Link — שום שכבה מעל לא תעבוד.",
- addr:"אין כתובת — רק אות",unit:"Bits (0 / 1)",
+ addr:"אין מיעון — רק אות",unit:"Bits (0 / 1)",
  rules:[
   "<b>המרת ביטים לאות:</b> חשמל בנחושת, אור בסיב, רדיו באוויר. קידודים כמו NRZ, Manchester ו־PAM.",
   "<b>מרחק ומהירות:</b> כבל נחושת עד 100 מטר; ככל שמהיר יותר — מרחק קצר יותר או כבל טוב יותר.",
@@ -489,9 +490,9 @@ var LAYERS=[
   ["1000BASE-T","גיגה־ביט על כבל Cat5e ומעלה, עד 100 מטר."],
   ["10GBASE-T","10 גיגה על Cat6a עד 100 מטר, Cat6 עד כ־55 מטר."],
   ["1000BASE-LX / 10GBASE-LR","סיב חד־אופני למרחקים של קילומטרים, אורך גל 1310nm."],
-  ["802.11ax / be — Wi-Fi 6/7","רדיו ב־2.4, 5 ו־6 GHz עם אפנון OFDMA ו־QAM."],
+  ["802.11ax / be — Wi-Fi 6/6E/7","רדיו ב־2.4 ו־5 GHz, וב־6E/7 גם 6 GHz, עם אפנון OFDMA ו־QAM."],
   ["DSL / GPON","אינטרנט על קו טלפון ישן או סיב עד הבית."],
-  ["PoE — 802.3af/at/bt","חשמל על כבל רשת: 15.4W, 25.5W, עד 90W."],
+  ["PoE — 802.3af/at/bt","חשמל על כבל רשת: af עד 15.4W, at עד 30W, bt עד 90W מהמתג."],
   ["DOCSIS","אינטרנט על כבל טלוויזיה קואקסיאלי."]
  ],
  ports:[
@@ -531,7 +532,7 @@ LAYERS.forEach(function(L){
   b.setAttribute('aria-controls','detail');
   b.setAttribute('aria-label','שכבה '+L.n+' — '+L.he);
   b.innerHTML='<span class="num">'+L.n+'</span><span class="name">'+L.he+'</span><span class="en">'+L.en+'</span><span class="pdu">'+L.pdu+'</span>';
-  b.addEventListener('click',function(){select(L.n,'auto');});
+  b.addEventListener('click',function(){select(L.n,'auto');focusDetailTitle();});
   pyramid.appendChild(b);
 });
 
@@ -592,64 +593,156 @@ function select(n,mode){
 var search=document.getElementById('search');
 var results=document.getElementById('results');
 function pairsText(items){return items.map(function(x){return x.join(' ');}).join(' ');}
-function layerText(L){
-  return ('שכבה '+L.n+' '+L.he+' '+L.en+' '+L.pdu+' '+L.short+' '+L.overview+' '+L.addr+' '+L.unit+' '+
-    L.rules.join(' ')+' '+pairsText(L.protocols)+' '+pairsText(L.ports)+' '+L.devices.join(' ')+' '+
-    L.example+' '+L.faults.join(' ')+' '+L.tools.join(' ')+' '+L.keys.join(' ')).replace(/<[^>]+>/g,' ');
+function norm(s){
+  return s.toLowerCase().replace(/<[^>]+>/g,' ')
+    .replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ')
+    .replace(/[־–—\-_\/]+/g,' ').replace(/\s+/g,' ').trim();
 }
-function norm(s){return s.toLowerCase().replace(/[־–—\-_\/]+/g,' ').replace(/\s+/g,' ').trim();}
 function compact(s){return norm(s).replace(/[^a-z0-9֐-׿]/g,'');}
-function termMatch(term,hay){
-  if(/^[a-z]{1,3}$/.test(term)){
-    return new RegExp('(^|[^a-z])'+term+'([^a-z]|$)').test(hay);
-  }
-  if(/^[a-z]+$/.test(term)){
-    return new RegExp('(^|[^a-z])'+term).test(hay);
-  }
-  return hay.indexOf(term)>-1;
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+LAYERS.forEach(function(L){
+  L._title=norm([L.he,L.en,L.pdu,L.addr,L.unit,L.keys.join(' '),
+    L.protocols.map(function(x){return x[0];}).join(' '),
+    L.ports.map(function(x){return x[1];}).join(' ')].join(' '));
+  L._medium=norm([L.short,L.overview,L.rules.join(' ')].join(' '));
+  L._body=norm([L.protocols.map(function(x){return x[1];}).join(' '),
+    L.ports.map(function(x){return x[0]+' '+x[2];}).join(' '),
+    L.devices.join(' ')].join(' '));
+  L._weak=norm([L.example,L.faults.join(' '),L.tools.join(' ')].join(' '));
+  L._all=L._title+' '+L._medium+' '+L._body+' '+L._weak;
+  L._portsRaw=pairsText(L.ports);
+  L._restRaw=[L.he,L.en,L.pdu,L.addr,L.unit,L.short,L.overview,L.rules.join(' '),
+    pairsText(L.protocols),L.devices.join(' '),L.example,L.faults.join(' '),
+    L.tools.join(' '),L.keys.join(' ')].join(' ').replace(/<[^>]+>/g,' ');
+});
+function hebrewStem(term){
+  if(term.length>=6 && /(ימ|ות)$/.test(term))return term.slice(0,-2);
+  if(term.length>=4 && /ה$/.test(term))return term.slice(0,-1);
+  return null;
 }
-function layerMatches(L,q){
-  var layerQuery=q.match(/^(?:שכבה|layer)\s*([1-7])$/i);
-  if(layerQuery)return L.n===Number(layerQuery[1]);
-  var text=layerText(L);
-  if(/^\d+$/.test(q)){
-    var num=Number(q);
-    var tokens=text.match(/\d+/g)||[];
-    if(tokens.indexOf(q)>-1)return true;
-    var ranges=pairsText(L.ports).match(/(\d+)\s*[–—-]\s*(\d+)/g)||[];
-    for(var i=0;i<ranges.length;i++){
-      var p=ranges[i].split(/\s*[–—-]\s*/);
-      if(num>=Number(p[0]) && num<=Number(p[1]))return true;
+function hebrewQuality(term,hay){
+  var variants=[term], stem=hebrewStem(term);
+  if(stem && stem.length>=3)variants.push(stem);
+  var best=0;
+  variants.forEach(function(v){
+    var i=hay.indexOf(v);
+    while(i>-1){
+      var j=i-1, prefixes=0;
+      while(j>=0 && prefixes<2 && 'הבלומשכ'.indexOf(hay[j])>-1){j--;prefixes++;}
+      var beforeOk=j<0||' .,;:!?()'.indexOf(hay[j])>-1;
+      var after=hay.slice(i+v.length,i+v.length+2);
+      var afterOk=after===''||' .,;:!?()'.indexOf(after[0])>-1||after==='ימ'||after==='ות';
+      best=Math.max(best,(beforeOk&&afterOk)?2:1);
+      if(best===2)return;
+      i=hay.indexOf(v,i+1);
     }
-    return false;
+  });
+  return best;
+}
+function termQuality(term,hay){
+  if(/^[a-z0-9.]+$/.test(term)){
+    var t=escRe(term);
+    if(new RegExp('(^|[^a-z0-9])'+t+'([^a-z0-9]|$)').test(hay))return 2;
+    if(term.length>=3 && new RegExp('(^|[^a-z0-9])'+t).test(hay))return 1;
+    return 0;
   }
-  var hay=norm(text);
-  var terms=norm(q).split(' ').filter(Boolean);
-  var allTerms=terms.length>0 && terms.every(function(t){return termMatch(t,hay);});
-  if(allTerms)return true;
-  var cq=compact(q);
-  if(cq.length<4)return false;
-  var words=hay.split(' ');
-  for(var i=0;i<words.length;i++){
-    if(compact(words[i])===cq)return true;
-    if(i+1<words.length && compact(words[i]+words[i+1])===cq)return true;
+  return hebrewQuality(term,hay);
+}
+function numTokenIn(q,text){
+  var re=/\d+/g,m;
+  while((m=re.exec(text))!==null){
+    if(m[0]!==q)continue;
+    var before=m.index===0?'':text[m.index-1];
+    var after=text[m.index+m[0].length]||'';
+    var after2=text[m.index+m[0].length+1]||'';
+    if(/[a-zA-Z]/.test(before))continue;
+    if(before==='.')continue;
+    if(after==='.' && /\d/.test(after2))continue;
+    if(q==='0' && (after==='x'||after==='X'))continue;
+    return true;
   }
   return false;
+}
+function numericScore(L,q){
+  var num=Number(q);
+  if(numTokenIn(q,L._portsRaw))return 20;
+  var ranges=L._portsRaw.match(/(\d+)\s*[–—-]\s*(\d+)/g)||[];
+  for(var i=0;i<ranges.length;i++){
+    var p=ranges[i].split(/\s*[–—-]\s*/);
+    if(Number(p[1])-Number(p[0])<=100 && num>=Number(p[0]) && num<=Number(p[1]))return 20;
+  }
+  if(numTokenIn(q,L._restRaw))return 6;
+  return 0;
+}
+function layerScore(L,q){
+  var layerQuery=q.match(/^(?:שכבה|layer)\s*([1-7])$/i)||q.match(/^([1-7])$/);
+  if(layerQuery)return L.n===Number(layerQuery[1])?100:0;
+  if(/^(osi|iso)$/i.test(q))return 50;
+  if(/^\d+$/.test(q))return numericScore(L,q);
+  var terms=norm(q).split(' ').filter(Boolean);
+  var total=0;
+  for(var i=0;i<terms.length;i++){
+    var t=terms[i];
+    var best=/^\d+$/.test(t)?numericScore(L,t):Math.max(
+      termQuality(t,L._title)*6,
+      termQuality(t,L._medium)*4,
+      termQuality(t,L._body)*3,
+      termQuality(t,L._weak)*1);
+    if(!best){
+      var cq=compact(q);
+      if(cq.length>=4){
+        var words=L._all.split(' ');
+        for(var j=0;j<words.length;j++){
+          if(compact(words[j])===cq)return 2;
+          if(j+1<words.length && compact(words[j]+words[j+1])===cq)return 2;
+        }
+      }
+      return 0;
+    }
+    total+=best;
+  }
+  return total;
+}
+function searchLayers(q){
+  return LAYERS.map(function(L){return {L:L,score:layerScore(L,q)};})
+    .filter(function(x){return x.score>0;})
+    .sort(function(a,b){return b.score-a.score || b.L.n-a.L.n;})
+    .map(function(x){return x.L;});
+}
+function focusDetailTitle(){
+  var t=document.getElementById('detailTitle');
+  if(t)t.focus({preventScroll:true});
 }
 function doSearch(){
   var q=search.value.trim();
   results.innerHTML='';
   if(!q)return;
-  var found=LAYERS.filter(function(L){return layerMatches(L,q);});
+  var found=searchLayers(q);
   if(!found.length){
-    results.innerHTML='<span class="note">לא נמצא מושג כזה. נסה DNS, TCP, MAC, VLAN, 443 או DHCP.</span>';
+    var note=document.createElement('span');
+    note.className='note';
+    if(/^\d+$/.test(q) && Number(q)>65535){
+      note.textContent='פורט תקין הוא בין 0 ל־65535. נסה למשל 443, 53 או 22.';
+      results.appendChild(note);
+    }else if(/^\d+$/.test(q)){
+      note.textContent='הפורט '+q+' לא מופיע במדריך, אבל כל פורט שייך לשכבה 4 — שכבת התעבורה.';
+      results.appendChild(note);
+      var b=document.createElement('button');
+      b.type='button';b.className='result';
+      b.textContent='שכבה 4 — שכבת התעבורה';
+      b.addEventListener('click',function(){select(4,'auto');focusDetailTitle();});
+      results.appendChild(b);
+    }else{
+      note.textContent='לא נמצא מושג כזה. נסה DNS, TCP, MAC, VLAN, 443 או DHCP.';
+      results.appendChild(note);
+    }
     return;
   }
   found.forEach(function(L){
     var b=document.createElement('button');
     b.type='button';b.className='result';
     b.textContent='שכבה '+L.n+' — '+L.he;
-    b.addEventListener('click',function(){select(L.n,'auto');});
+    b.addEventListener('click',function(){select(L.n,'auto');focusDetailTitle();});
     results.appendChild(b);
   });
 }
