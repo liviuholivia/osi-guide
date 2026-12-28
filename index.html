@@ -12,11 +12,11 @@
 <style>
 :root{
   --bg:#eef2f7; --surface:#ffffff; --surface2:#f6f8fb; --ink:#142033; --muted:#5b6b82;
-  --line:#dbe3ee; --accent:#155eef; --shadow:0 18px 45px rgba(20,45,90,.12);
+  --line:#dbe3ee; --accent:#155eef; --accent-ink:#ffffff; --shadow:0 18px 45px rgba(20,45,90,.12);
   --chip:#eef4ff; --good:#087f5b; --warn:#b54708;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0b1220;--surface:#121c2e;--surface2:#0f1828;--ink:#edf3fc;--muted:#a7b5ca;--line:#26354d;--accent:#6ea8ff;--shadow:0 18px 45px rgba(0,0,0,.35);--chip:#182a47;--good:#51cf9f;--warn:#ffb86b}
+  :root{--bg:#0b1220;--surface:#121c2e;--surface2:#0f1828;--ink:#edf3fc;--muted:#a7b5ca;--line:#26354d;--accent:#6ea8ff;--accent-ink:#0b1220;--shadow:0 18px 45px rgba(0,0,0,.35);--chip:#182a47;--good:#51cf9f;--warn:#ffb86b}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -37,29 +37,30 @@ h1 .osi{color:var(--accent);direction:ltr;display:inline-block}
 .searchrow{display:flex;gap:10px}
 .searchrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);padding:12px 14px;min-height:48px}
 .searchrow button,.navbtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:10px 16px;font-weight:800}
-.searchrow button{background:var(--accent);border-color:var(--accent);color:#fff}
+.searchrow button{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .results{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .results:empty{display:none}
 .result{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(360px,500px) 1fr;gap:26px;align-items:start}
-.pyramid-panel{position:sticky;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px 18px 20px;box-shadow:var(--shadow)}
+.pyramid-panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px 18px 20px;box-shadow:var(--shadow)}
+@media(min-width:981px) and (min-height:1180px){.pyramid-panel{position:sticky;top:18px}}
 .pyramid-panel h2{margin:0 4px 4px;font-size:1.35rem}
 .pyramid-panel .hint{margin:0 4px 18px;color:var(--muted)}
 .pyramid{display:flex;flex-direction:column;align-items:center;gap:7px}
 .layer{border:0;color:#fff;text-align:center;padding:13px 34px 12px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);transition:transform .18s ease,filter .18s ease,opacity .18s ease;position:relative}
 .layer:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.layer:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.layer[aria-pressed="true"]{filter:brightness(1.12) saturate(1.15);transform:scale(1.025);z-index:2}
+.layer[aria-current="true"]{filter:brightness(1.1) saturate(1.15);transform:scale(1.025);z-index:2;box-shadow:inset 0 0 0 3px rgba(255,255,255,.95),inset 0 0 0 6px rgba(0,0,0,.35)}
+.layer:focus-visible{outline:none;filter:brightness(1.12);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #142033}
 .layer .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);font-weight:900;margin-inline-end:8px;vertical-align:middle}
 .layer .name{font-weight:900;font-size:1.12rem;vertical-align:middle}
 .layer .en{display:block;font-size:.82rem;opacity:.92;direction:ltr;font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
 .layer .pdu{display:inline-block;margin-top:2px;font-size:.78rem;background:rgba(0,0,0,.18);padding:1px 9px;border-radius:999px}
-.l7{width:52%;background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.l6{width:60%;background:linear-gradient(135deg,#2563eb,#38bdf8)}
-.l5{width:68%;background:linear-gradient(135deg,#0891b2,#2dd4bf)}
-.l4{width:76%;background:linear-gradient(135deg,#059669,#84cc16)}
+.l7{width:52%;background:linear-gradient(135deg,#6d28d9,#9333ea)}
+.l6{width:60%;background:linear-gradient(135deg,#1d4ed8,#0369a1)}
+.l5{width:68%;background:linear-gradient(135deg,#0e7490,#0f766e)}
+.l4{width:76%;background:linear-gradient(135deg,#047857,#15803d)}
 .l3{width:84%;background:linear-gradient(135deg,#d97706,#facc15);color:#2b1d02}
-.l2{width:92%;background:linear-gradient(135deg,#ea580c,#fb7185)}
+.l2{width:92%;background:linear-gradient(135deg,#c2410c,#e11d48)}
 .l1{width:100%;background:linear-gradient(135deg,#be123c,#7f1d1d)}
 .flow{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
 .flow h3{margin:0 0 10px;font-size:1rem}
@@ -139,7 +140,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
   <div class="toolbar">
     <label for="search">חיפוש פרוטוקול, פורט או מושג</label>
     <div class="searchrow">
-      <input id="search" type="search" placeholder="לדוגמה: DNS, 443, MAC, DHCP, VLAN, TCP…" autocomplete="off">
+      <input id="search" type="search" placeholder="לדוגמה: DNS, 443, MAC…" autocomplete="off">
       <button id="searchBtn" type="button">חפש</button>
     </div>
     <div id="results" class="results" aria-live="polite"></div>
@@ -157,7 +158,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
       </div>
     </aside>
 
-    <article class="detail" id="detail" aria-live="polite"></article>
+    <article class="detail" id="detail" aria-labelledby="detailTitle"></article>
   </div>
 
   <div class="lower">
@@ -265,7 +266,7 @@ var LAYERS=[
  keys:["Client–Server","Request / Response","URL","API / REST","Cookie / Token","Status Codes"]
 },
 {
- n:6,he:"שכבת ההצגה",en:"Presentation Layer",pdu:"Data",color:"#2563eb",cls:"l6",
+ n:6,he:"שכבת ההצגה",en:"Presentation Layer",pdu:"Data",color:"#1d4ed8",cls:"l6",
  short:"מתרגמת, דוחסת ומצפינה את המידע כדי ששני הצדדים יבינו אותו באותה צורה.",
  overview:"שכבה 6 אחראית על צורת המידע: קידוד תווים, פורמט קבצים, דחיסה והצפנה. היא מוודאת שמה שמחשב אחד שולח, המחשב השני יודע לפרש נכון — גם אם מערכות ההפעלה והפורמטים שונים. בעולם האמיתי TLS, שמצפין את רוב האינטרנט, יושב כאן ובין שכבה 5 ל־7.",
  addr:"אין כתובת — פורמט וקידוד",unit:"Data",
@@ -305,7 +306,7 @@ var LAYERS=[
  keys:["Encryption","TLS Handshake","Certificate","Encoding","Compression","Serialization"]
 },
 {
- n:5,he:"שכבת השיחה",en:"Session Layer",pdu:"Data",color:"#0891b2",cls:"l5",
+ n:5,he:"שכבת השיחה",en:"Session Layer",pdu:"Data",color:"#0e7490",cls:"l5",
  short:"פותחת, מנהלת וסוגרת שיחות בין אפליקציות, ושומרת על סדר וסנכרון.",
  overview:"שכבה 5 מנהלת את ה“שיחה” בין שתי אפליקציות: הקמת חיבור לוגי, שמירה עליו, סנכרון נקודות ביקורת והתאוששות מניתוק, וסגירה מסודרת בסוף. במודל TCP/IP אין שכבה נפרדת כזו — התפקיד מתחלק בין TCP, TLS והאפליקציה עצמה, למשל Cookies ו־Session ID באתרים.",
  addr:"Session ID / Token",unit:"Data",
@@ -345,7 +346,7 @@ var LAYERS=[
  keys:["Session ID","Keepalive","Timeout","Checkpoint","Full / Half Duplex","Token"]
 },
 {
- n:4,he:"שכבת התעבורה",en:"Transport Layer",pdu:"Segment / Datagram",color:"#059669",cls:"l4",
+ n:4,he:"שכבת התעבורה",en:"Transport Layer",pdu:"Segment / Datagram",color:"#047857",cls:"l4",
  short:"מעבירה מידע מקצה לקצה בין אפליקציות, עם פורטים, אמינות ובקרת קצב.",
  overview:"שכבה 4 היא לב התקשורת מקצה לקצה. היא מחלקת את המידע למקטעים, ממספרת אותם, מוודאת שהכול הגיע בסדר הנכון בלי חוסרים (ב־TCP), ומנתבת כל מקטע לאפליקציה הנכונה בעזרת מספרי פורטים. כאן גם נקבע כמה מהר שולחים כדי לא להציף את המקבל או את הרשת.",
  addr:"מספרי פורטים 0–65535",unit:"Segment (TCP) / Datagram (UDP)",
@@ -387,7 +388,7 @@ var LAYERS=[
  keys:["TCP / UDP","Port / Socket","SYN-ACK","Window","Retransmission","MSS"]
 },
 {
- n:3,he:"שכבת הרשת",en:"Network Layer",pdu:"Packet",color:"#d97706",cls:"l3",
+ n:3,he:"שכבת הרשת",en:"Network Layer",pdu:"Packet",color:"#b45309",cls:"l3",
  short:"כתובות IP, ניתוב בין רשתות ובחירת הדרך הטובה ביותר ליעד.",
  overview:"שכבה 3 מעבירה חבילות בין רשתות שונות בעולם. היא נותנת לכל מכשיר כתובת IP לוגית, מחלקת רשתות לתת־רשתות עם Subnet Mask, ובוחרת בכל נתב את הצעד הבא לכיוון היעד. בלי שכבה 3 היינו מוגבלים לרשת המקומית בלבד — היא זו שהופכת רשתות לאינטרנט אחד.",
  addr:"כתובת IP (IPv4 / IPv6)",unit:"Packet",
@@ -429,7 +430,7 @@ var LAYERS=[
  keys:["IPv4 / IPv6","Subnet / CIDR","Gateway","Routing Table","TTL","NAT","MTU"]
 },
 {
- n:2,he:"שכבת קו הנתונים",en:"Data Link Layer",pdu:"Frame",color:"#ea580c",cls:"l2",
+ n:2,he:"שכבת קו הנתונים",en:"Data Link Layer",pdu:"Frame",color:"#c2410c",cls:"l2",
  short:"העברת מסגרות בתוך הרשת המקומית לפי כתובות MAC, עם בדיקת שגיאות.",
  overview:"שכבה 2 מעבירה מידע בין מכשירים באותה רשת מקומית: מחשב למתג, מתג לראוטר, טלפון לנקודת גישה Wi-Fi. היא עוטפת חבילות IP במסגרות Frame עם כתובות MAC, בודקת שהמסגרת לא נפגמה בדרך, ומחליטה מי רשאי לשדר ומתי. המתג הביתי והארגוני עובד כאן.",
  addr:"כתובת MAC — 48 ביט",unit:"Frame",
@@ -526,10 +527,11 @@ LAYERS.forEach(function(L){
   b.type='button';
   b.className='layer '+L.cls;
   b.dataset.n=L.n;
-  b.setAttribute('aria-pressed', L.n===current?'true':'false');
+  if(L.n===current)b.setAttribute('aria-current','true');
+  b.setAttribute('aria-controls','detail');
   b.setAttribute('aria-label','שכבה '+L.n+' — '+L.he);
   b.innerHTML='<span class="num">'+L.n+'</span><span class="name">'+L.he+'</span><span class="en">'+L.en+'</span><span class="pdu">'+L.pdu+'</span>';
-  b.addEventListener('click',function(){select(L.n,true);});
+  b.addEventListener('click',function(){select(L.n,'auto');});
   pyramid.appendChild(b);
 });
 
@@ -538,16 +540,19 @@ function cards(items){return '<div class="grid2">'+items.map(function(x){return 
 function ports(items){return '<div class="ports">'+items.map(function(x){return '<div class="port"><span class="pnum">'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';}).join('')+'</div>';}
 function chips(items){return '<div class="chips">'+items.map(function(x){return '<span class="chip">'+x+'</span>';}).join('')+'</div>';}
 
-function select(n,scroll){
+function select(n,mode){
   current=n;
   var L=LAYERS.filter(function(x){return x.n===n;})[0];
-  document.querySelectorAll('.layer').forEach(function(b){b.setAttribute('aria-pressed', Number(b.dataset.n)===n?'true':'false');});
+  document.querySelectorAll('.layer').forEach(function(b){
+    if(Number(b.dataset.n)===n)b.setAttribute('aria-current','true');
+    else b.removeAttribute('aria-current');
+  });
   detail.style.setProperty('--layer-color',L.color);
   var prev=n<7?n+1:null, next=n>1?n-1:null;
   detail.innerHTML=
-   '<div class="detail-head" style="background:linear-gradient(135deg,'+L.color+',#142033)">'+
+   '<div class="detail-head" style="background:linear-gradient(rgba(10,18,32,.22),rgba(10,18,32,.22)),linear-gradient(135deg,'+L.color+',#142033)">'+
      '<div class="kicker">שכבה '+L.n+' מתוך 7</div>'+
-     '<h2>'+L.he+'</h2><div class="en">'+L.en+'</div>'+
+     '<h2 id="detailTitle" tabindex="-1">'+L.he+'</h2><div class="en">'+L.en+'</div>'+
      '<p>'+L.short+'</p>'+
      '<div class="badges"><span class="badge">יחידת נתונים: '+L.unit+'</span><span class="badge">מיעון: '+L.addr+'</span></div>'+
    '</div>'+
@@ -568,24 +573,74 @@ function select(n,scroll){
      (next?'<button type="button" class="navbtn" data-go="'+next+'">שכבה '+next+' — '+LAYERS.filter(function(x){return x.n===next;})[0].he+' ↓</button>':'<button type="button" class="navbtn" disabled>זו השכבה התחתונה</button>')+
    '</div>';
   detail.querySelectorAll('[data-go]').forEach(function(b){
-    b.addEventListener('click',function(){select(Number(b.dataset.go),true);});
+    b.addEventListener('click',function(){
+      select(Number(b.dataset.go),'top');
+      var t=document.getElementById('detailTitle');
+      if(t)t.focus({preventScroll:true});
+    });
   });
-  if(scroll && window.innerWidth<980){
-    detail.scrollIntoView({behavior:'smooth',block:'start'});
+  if(mode){
+    var rect=detail.getBoundingClientRect();
+    var needScroll = mode==='top' || window.innerWidth<980 || rect.top<-80 || rect.top>window.innerHeight-200;
+    if(needScroll){
+      var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      detail.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+    }
   }
 }
 
 var search=document.getElementById('search');
 var results=document.getElementById('results');
+function pairsText(items){return items.map(function(x){return x.join(' ');}).join(' ');}
+function layerText(L){
+  return ('שכבה '+L.n+' '+L.he+' '+L.en+' '+L.pdu+' '+L.short+' '+L.overview+' '+L.addr+' '+L.unit+' '+
+    L.rules.join(' ')+' '+pairsText(L.protocols)+' '+pairsText(L.ports)+' '+L.devices.join(' ')+' '+
+    L.example+' '+L.faults.join(' ')+' '+L.tools.join(' ')+' '+L.keys.join(' ')).replace(/<[^>]+>/g,' ');
+}
+function norm(s){return s.toLowerCase().replace(/[־–—\-_\/]+/g,' ').replace(/\s+/g,' ').trim();}
+function compact(s){return norm(s).replace(/[^a-z0-9֐-׿]/g,'');}
+function termMatch(term,hay){
+  if(/^[a-z]{1,3}$/.test(term)){
+    return new RegExp('(^|[^a-z])'+term+'([^a-z]|$)').test(hay);
+  }
+  if(/^[a-z]+$/.test(term)){
+    return new RegExp('(^|[^a-z])'+term).test(hay);
+  }
+  return hay.indexOf(term)>-1;
+}
+function layerMatches(L,q){
+  var layerQuery=q.match(/^(?:שכבה|layer)\s*([1-7])$/i);
+  if(layerQuery)return L.n===Number(layerQuery[1]);
+  var text=layerText(L);
+  if(/^\d+$/.test(q)){
+    var num=Number(q);
+    var tokens=text.match(/\d+/g)||[];
+    if(tokens.indexOf(q)>-1)return true;
+    var ranges=pairsText(L.ports).match(/(\d+)\s*[–—-]\s*(\d+)/g)||[];
+    for(var i=0;i<ranges.length;i++){
+      var p=ranges[i].split(/\s*[–—-]\s*/);
+      if(num>=Number(p[0]) && num<=Number(p[1]))return true;
+    }
+    return false;
+  }
+  var hay=norm(text);
+  var terms=norm(q).split(' ').filter(Boolean);
+  var allTerms=terms.length>0 && terms.every(function(t){return termMatch(t,hay);});
+  if(allTerms)return true;
+  var cq=compact(q);
+  if(cq.length<4)return false;
+  var words=hay.split(' ');
+  for(var i=0;i<words.length;i++){
+    if(compact(words[i])===cq)return true;
+    if(i+1<words.length && compact(words[i]+words[i+1])===cq)return true;
+  }
+  return false;
+}
 function doSearch(){
-  var q=search.value.trim().toLowerCase();
+  var q=search.value.trim();
   results.innerHTML='';
   if(!q)return;
-  var found=[];
-  LAYERS.forEach(function(L){
-    var hay=(L.he+' '+L.en+' '+L.short+' '+L.overview+' '+L.rules.join(' ')+' '+L.protocols.flat().join(' ')+' '+L.ports.flat().join(' ')+' '+L.keys.join(' ')).toLowerCase();
-    if(hay.indexOf(q)>-1)found.push(L);
-  });
+  var found=LAYERS.filter(function(L){return layerMatches(L,q);});
   if(!found.length){
     results.innerHTML='<span class="note">לא נמצא מושג כזה. נסה DNS, TCP, MAC, VLAN, 443 או DHCP.</span>';
     return;
@@ -594,13 +649,19 @@ function doSearch(){
     var b=document.createElement('button');
     b.type='button';b.className='result';
     b.textContent='שכבה '+L.n+' — '+L.he;
-    b.addEventListener('click',function(){select(L.n,true);});
+    b.addEventListener('click',function(){select(L.n,'auto');});
     results.appendChild(b);
   });
 }
 document.getElementById('searchBtn').addEventListener('click',doSearch);
 search.addEventListener('input',doSearch);
-search.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+search.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    doSearch();
+    var first=results.querySelector('.result');
+    if(first)first.click();
+  }
+});
 
 select(7,false);
 </script>
