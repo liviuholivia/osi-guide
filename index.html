@@ -146,7 +146,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
   .hero,.layout,.lower{grid-template-columns:1fr}
   .pyramid-panel,.detail,.panel,.hero-card{box-shadow:none}
   .detail{overflow:visible}
-  .layer,.detail-head,.proto-row .layer-link{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .layer,.detail-head,.proto-row .layer-link,.proto-count,.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .proto-card,.port,.card,.map-row,.proto-row{break-inside:avoid}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -162,7 +162,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
     <aside class="hero-card">
       <b>איך לזכור את הסדר?</b>
       <p>מלמטה למעלה — מהכבל ועד האפליקציה:</p>
-      <div class="mnemonic">Please Do Not Throw Sausage Pizza Away<br>Physical → Data Link → Network → Transport → Session → Presentation → Application</div>
+      <div class="mnemonic" lang="en">Please Do Not Throw Sausage Pizza Away<br>Physical → Data Link → Network → Transport → Session → Presentation → Application</div>
     </aside>
   </header>
 
@@ -182,7 +182,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
       <div class="pyramid" id="pyramid"></div>
       <div class="flow">
         <h3>מה קורה למידע בדרך החוצה?</h3>
-        <div class="flow-steps"><span>Data</span><i>→</i><span>Segment</span><i>→</i><span>Packet</span><i>→</i><span>Frame</span><i>→</i><span>Bits</span></div>
+        <div class="flow-steps" lang="en"><span>Data</span><i>→</i><span>Segment</span><i>→</i><span>Packet</span><i>→</i><span>Frame</span><i>→</i><span>Bits</span></div>
         <p>כל שכבה עוטפת את המידע של השכבה שמעליה בכותרת משלה — זה נקרא <b>Encapsulation</b>. בצד המקבל התהליך מתהפך: <b>Decapsulation</b>.</p>
       </div>
     </aside>
@@ -215,10 +215,10 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
       <h2>OSI מול TCP/IP האמיתי</h2>
       <p>OSI הוא מודל לימודי ותיאורטי של ISO. באינטרנט עובדים בפועל עם מודל TCP/IP, שמאחד כמה שכבות:</p>
       <div class="map-table">
-        <div class="map-row"><b>Application</b><span>שכבות OSI 7 + 6 + 5</span></div>
-        <div class="map-row"><b>Transport</b><span>שכבת OSI 4 — TCP / UDP</span></div>
-        <div class="map-row"><b>Internet</b><span>שכבת OSI 3 — IP</span></div>
-        <div class="map-row"><b>Network Access</b><span>שכבות OSI 2 + 1 — Ethernet, Wi-Fi, כבלים</span></div>
+        <div class="map-row"><b lang="en">Application</b><span>שכבות OSI 7 + 6 + 5</span></div>
+        <div class="map-row"><b lang="en">Transport</b><span>שכבת OSI 4 — TCP / UDP</span></div>
+        <div class="map-row"><b lang="en">Internet</b><span>שכבת OSI 3 — IP</span></div>
+        <div class="map-row"><b lang="en">Network Access</b><span>שכבות OSI 2 + 1 — Ethernet, Wi-Fi, כבלים</span></div>
       </div>
       <p>לכן פרוטוקולים מסוימים, כמו TLS או ARP, יושבים “בין שכבות” ולא נכנסים תמיד למשבצת אחת נקייה.</p>
     </section>
@@ -283,7 +283,7 @@ var LAYERS=[
   ["LDAP / LDAPS", "389 / 636 TCP", "גישה לספריית משתמשים כמו Active Directory; 636 מוצפן ב־TLS."],
   ["Kerberos", "88 / UDP+TCP", "אימות משתמשים בכרטיסים (Tickets) בארגונים, בלי לשלוח סיסמה ברשת."],
   ["RADIUS", "1812–1813 / UDP", "אימות והרשאות לכניסה ל־Wi-Fi ארגוני, VPN וציוד רשת."],
-  ["SIP", "5060 / 5061", "הקמת שיחות VoIP ווידאו: חיוג, צלצול, מענה וניתוק. 5061 מוצפן."],
+  ["SIP", "5060 UDP+TCP · 5061 TLS", "הקמת שיחות VoIP ווידאו: חיוג, צלצול, מענה וניתוק. 5061 מוצפן."],
   ["RTP", "פורטים דינמיים / UDP", "מעביר את הקול והווידאו עצמם בשיחת VoIP, אחרי ש־SIP הקים אותה."],
   ["MQTT", "1883 / 8883 TCP", "הודעות קלות למכשירי IoT וחיישנים במודל Publish/Subscribe; 8883 מוצפן."],
   ["WebSocket", "80 / 443 TCP", "חיבור דו־כיווני קבוע מעל HTTP לצ'אט, עדכונים חיים ומשחקים."],
@@ -305,7 +305,7 @@ var LAYERS=[
   ["389 / 636 / TCP","LDAP / LDAPS","Active Directory"],
   ["445 / TCP","SMB","שיתופי קבצים Windows"],
   ["3389 / TCP+UDP","RDP","שולחן עבודה מרוחק"],
-  ["5060 / 5061","SIP / SIPS","טלפוניית IP"]
+  ["5060 / 5061","SIP / SIPS","טלפוניית IP; 5061 מוצפן ב־TLS"]
  ],
  devices:["שרת Web / Mail / DNS","Proxy ו־Reverse Proxy","WAF — חומת אש לאפליקציות","Load Balancer שכבה 7","API Gateway","NGFW עם בדיקת אפליקציה"],
  example:"כשמקלידים כתובת בדפדפן: DNS מתרגם את השם ל־IP, ואז הדפדפן שולח בקשת HTTP GET עם כותרות כמו Host ו־User-Agent. השרת מחזיר קוד 200 ואת תוכן הדף, או 404 אם הדף לא קיים, או 500 אם יש תקלה בשרת.",
@@ -356,7 +356,7 @@ var LAYERS=[
   ["995 / TCP","POP3S","POP3 מוצפן"],
   ["—","ללא מספר משלה","הפורט שייך לשירות שמעל"]
  ],
- devices:["TLS Terminator / Load Balancer","Proxy שמפענח ובודק תוכן","שרת עם תעודת SSL","מערכת DLP לבדיקת תוכן"],
+ devices:["TLS Terminator / Load Balancer","Proxy שמפענח ובודק תוכן","שרת עם תעודת TLS","מערכת DLP לבדיקת תוכן"],
  example:"בפתיחת אתר HTTPS הדפדפן והשרת מבצעים TLS Handshake: השרת מציג תעודה, הדפדפן מאמת שהיא תקפה וחתומה על ידי רשות מוכרת, ושני הצדדים מסכימים על מפתח הצפנה. מאותו רגע כל התוכן מוצפן, וגם מי שמאזין באמצע רואה רק רעש.",
  faults:[
   "“החיבור אינו פרטי” — תעודה פגה, שם דומיין לא תואם או שעון מחשב שגוי.",
@@ -384,7 +384,7 @@ var LAYERS=[
   ["NetBIOS", "137–139 UDP+TCP", "שמות ושיחות ברשתות Windows ישנות: שמות, דאטגרם ושיחה."],
   ["RPC", "135 / TCP ועוד", "קריאה לפונקציות במחשב מרוחק — בסיס לשירותי Windows וארגונים."],
   ["SMB Sessions", "445 / TCP", "שיחת שיתוף קבצים עם הזדהות, הרשאות ופתיחת קבצים מרוחקים."],
-  ["SIP Session / SDP", "5060", "ניהול שיחת VoIP מתחילתה ועד סופה; SDP מסכם קודקים ופורטי קול."],
+  ["SIP Session / SDP", "5060 / UDP+TCP", "ניהול שיחת VoIP מתחילתה ועד סופה; SDP מסכם קודקים ופורטי קול."],
   ["H.323", "1720 / TCP", "הקמת שיחות וידאו ישנות — קדם ל־SIP."],
   ["RTSP", "554 / TCP", "שליטה בהזרמת וידאו ממצלמות אבטחה: Play, Pause, Stop."],
   ["RTCP", "לצד RTP / UDP", "בקרת איכות לשיחת VoIP: מדווח אובדן, Jitter ועיכוב."],
@@ -408,7 +408,7 @@ var LAYERS=[
  devices:["שרת VPN","Session Border Controller לטלפוניה","Load Balancer עם Sticky Sessions","שרת אפליקציה שמנהל Sessions"],
  example:"כשמתחברים לאתר עם שם משתמש וסיסמה, השרת יוצר Session ומחזיר Cookie עם מזהה. בכל בקשה הבאה הדפדפן שולח את ה־Cookie, והשרת יודע שזה אותו משתמש מחובר — עד שהשיחה פגה או שמתנתקים.",
  faults:[
-  "“ההפעלה פגה” — Session Timeout בשרת או ב־Proxy.",
+  "“השיחה פגה” — Session Timeout בשרת או ב־Proxy.",
   "VPN מתנתק כל כמה דקות — Keepalive או NAT שסוגר שיחות לא פעילות.",
   "משתמש מתנתק בכל מעבר דף — Cookies חסומים או Load Balancer בלי Sticky.",
   "שיחה קולית נופלת — SIP Session לא מתחדש או חומת אש סוגרת את החיבור."
@@ -426,7 +426,7 @@ var LAYERS=[
   "<b>TCP אמין:</b> לחיצת יד משולשת SYN → SYN-ACK → ACK, מספרי Sequence, אישורי ACK ושליחה חוזרת של מה שאבד.",
   "<b>UDP מהיר:</b> בלי חיבור ובלי הבטחות — מתאים לקול, וידאו, DNS ומשחקים שבהם עדיף מהיר ממושלם.",
   "<b>בקרת זרימה:</b> חלון הזזה (Window) מגביל כמה בייטים אפשר לשלוח לפני אישור.",
-  "<b>בקרת עומס:</b> TCP מאט כשמזהה אובדן חבילות כדי לא לקרוס את הרשת.",
+  "<b>בקרת עומס:</b> TCP מאט כשמזהה אובדן חבילות כדי למנוע קריסת הרשת.",
   "<b>חלוקה והרכבה:</b> מידע גדול נחתך למקטעים לפי MSS ומורכב מחדש אצל המקבל לפי הסדר."
  ],
  protocols:[
@@ -483,7 +483,7 @@ var LAYERS=[
   ["IPv6", "כתובות 128 ביט", "הדור הבא: כתובות כמעט בלי הגבלה, בלי NAT, עם הגדרה אוטומטית SLAAC."],
   ["ICMP", "פרוטוקול IP ‏1", "הודעות בקרה ושגיאה: Ping, יעד לא נגיש, TTL פג."],
   ["ICMPv6 / NDP", "לצד IPv6", "Ping ב־IPv6, גילוי שכנים וראוטרים — מחליף את ARP."],
-  ["ARP (גבול שכבה 2/3)", "גבול שכבה 2/3", "מתרגם כתובת IP לכתובת MAC ברשת המקומית בשאלת Broadcast."],
+  ["ARP (גבול שכבה 2/3)", "גבול שכבה 2/3", "מתרגם כתובת IP לכתובת MAC ברשת המקומית בשאילתה ב־Broadcast."],
   ["OSPF", "פרוטוקול IP ‏89", "ניתוב בתוך ארגון לפי עלות קו; מתכנס מהר אחרי תקלה."],
   ["EIGRP", "פרוטוקול IP ‏88", "ניתוב מתקדם של Cisco, היום תקן פתוח."],
   ["IS-IS", "ניתוב ארגוני", "פרוטוקול ניתוב של ספקי אינטרנט גדולים, דומה ל־OSPF."],
@@ -624,7 +624,7 @@ var LAYERS=[
   "Wi-Fi חלש — מרחק, קירות בטון, הפרעות משכנים על אותו ערוץ."
  ],
  tools:["בדיקת נורית Link בשני הצדדים","בודק כבלים Cable Tester","החלפת כבל ופורט לבידוד תקלה","OTDR / מד הספק אופטי לסיב"],
- keys:["Bits","RJ45 / T568B","Cat6 / Cat6a","Fiber SMF/MM","Link / Duplex","PoE","Signal / Noise"]
+ keys:["Bits","RJ45 / T568B","Cat6 / Cat6a","Fiber SMF/MMF","Link / Duplex","PoE","Signal / Noise"]
 }
 ];
 
@@ -640,7 +640,7 @@ LAYERS.forEach(function(L){
   if(L.n===current)b.setAttribute('aria-current','true');
   b.setAttribute('aria-controls','detail');
   b.setAttribute('aria-label','שכבה '+L.n+' — '+L.he);
-  b.innerHTML='<span class="num">'+L.n+'</span><span class="name">'+L.he+'</span><span class="en">'+L.en+'</span><span class="pdu">'+L.pdu+'</span>';
+  b.innerHTML='<span class="num">'+L.n+'</span><span class="name">'+L.he+'</span><span class="en" lang="en">'+L.en+'</span><span class="pdu">'+L.pdu+'</span>';
   b.addEventListener('click',function(){select(L.n,'auto');focusDetailTitle();});
   pyramid.appendChild(b);
 });
@@ -662,7 +662,7 @@ function select(n,mode){
   detail.innerHTML=
    '<div class="detail-head" style="background:linear-gradient(rgba(10,18,32,.22),rgba(10,18,32,.22)),linear-gradient(135deg,'+L.color+',#142033)">'+
      '<div class="kicker">שכבה '+L.n+' מתוך 7</div>'+
-     '<h2 id="detailTitle" tabindex="-1">'+L.he+'</h2><div class="en">'+L.en+'</div>'+
+     '<h2 id="detailTitle" tabindex="-1">'+L.he+'</h2><div class="en" lang="en">'+L.en+'</div>'+
      '<p>'+L.short+'</p>'+
      '<div class="badges"><span class="badge">יחידת נתונים (PDU): '+L.unit+'</span><span class="badge">מיעון: '+L.addr+'</span><span class="badge">'+L.protocols.length+' פרוטוקולים ותקנים</span></div>'+
    '</div>'+
@@ -710,12 +710,21 @@ function norm(s){
     .replace(/סיסמאות/g,'סיסמות').replace(/סיסמא/g,'סיסמה')
     .replace(/פיירוול/g,'firewall').replace(/\blinux\b/g,'לינוקס')
     .replace(/(\d)(mbps|gbps|ghz|mhz)\b/g,'$1 $2')
-    .replace(/\bwi fi\b/g,'wifi').replace(/\s+/g,' ').trim();
+    .replace(/\bwi fi\b/g,'wifi')
+    .replace(/מגדילי טווח|מגדיל טווח|מגדילימ|מגדיל/g,'mesh')
+    .replace(/אקסס פוינט/g,'access point').replace(/סוויצ/g,'switch')
+    .replace(/בלוטוס/g,'bluetooth').replace(/פינג/g,'ping')
+    .replace(/תדרימ|תדר/g,'ghz').replace(/פייבר/g,'סיב')
+    .replace(/גיימינג/g,'משחקימ').replace(/איבוד/g,'אובדנ')
+    .replace(/\bpacket loss\b/g,'אובדנ חבילות').replace(/\bbandwidth\b/g,'רוחב פס')
+    .replace(/\blatency\b/g,'עיכוב').replace(/\bports\b/g,'פורט')
+    .replace(/\s+/g,' ').trim();
 }
 function compact(s){return norm(s).replace(/[^a-z0-9֐-׿]/g,'');}
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+var SEARCH_ALIASES={7:'אתר zoom teams whatsapp youtube וואטסאפ יוטיוב נטפליקס',4:'רוחב פס',3:'אין אינטרנט אין חיבור ip address',1:'גיגה אין אינטרנט אין חיבור סלולרי לינק ערוץ'};
 LAYERS.forEach(function(L){
-  L._title=norm([L.he,L.en,L.pdu,L.addr,L.unit,'pdu יחידת נתונים',L.keys.join(' '),
+  L._title=norm([L.he,L.en,L.pdu,L.addr,L.unit,'pdu יחידת נתונים',SEARCH_ALIASES[L.n]||'',L.keys.join(' '),
     L.protocols.map(function(x){return x[0];}).join(' '),
     L.ports.map(function(x){return x[1];}).join(' ')].join(' '));
   L._medium=norm([L.short,L.overview,L.rules.join(' ')].join(' '));
@@ -792,7 +801,7 @@ function numericScore(L,q){
 function layerScore(L,q){
   var layerQuery=q.match(/^(?:שכבה|layer)\s*([1-7])$/i)||q.match(/^([1-7])$/);
   if(layerQuery)return L.n===Number(layerQuery[1])?100:0;
-  if(/^(osi|iso)$/i.test(q))return 50;
+  if(/^(osi|iso|7498)$/i.test(q)||norm(q)==='iso iec')return 50;
   var nq=norm(q);
   if(nq==='tcp ip')return L.n===4?100:(L.n===3?90:0);
   if(nq==='encapsulation')return 10+L.n;
