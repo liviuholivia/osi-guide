@@ -127,7 +127,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
 .proto-intro{color:var(--muted);margin:0 0 14px}
 .proto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .proto-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--layer-color,var(--accent));border-radius:16px;padding:13px 14px}
-.proto-card h4{margin:0 0 2px;font-size:1.02rem;direction:ltr;text-align:right;unicode-bidi:embed}
+.proto-card h4{margin:0 0 2px;font-size:1.02rem;text-align:right;unicode-bidi:plaintext}
 .proto-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;direction:ltr;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-bottom:7px}
 .proto-card p{margin:0;font-size:.94rem;color:var(--muted)}
 .proto-overview{margin-top:26px}
@@ -135,7 +135,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
 .proto-row .layer-link{border:0;color:#fff;border-radius:14px;padding:12px;font-weight:900;text-align:right;min-height:44px}
 .proto-row .layer-link small{display:block;font-weight:600;opacity:.92}
 .proto-names{display:flex;flex-wrap:wrap;gap:6px}
-.proto-names button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.88rem;min-height:36px;direction:ltr}
+.proto-names button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.88rem;min-height:36px;unicode-bidi:plaintext}
 @media(max-width:640px){.proto-row{grid-template-columns:1fr}.proto-grid{grid-template-columns:1fr}.proto-count{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -145,7 +145,7 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
   <header class="hero">
     <div>
       <h1>מודל <span class="osi">OSI</span><br>7 שכבות הרשת</h1>
-      <p class="lead">לחץ על כל שלב בפירמידה וקבל הסבר מלא: מה השכבה עושה, אילו פרוטוקולים פועלים בה — רשימה מלאה עם הסבר לכל פרוטוקול, אילו פורטים קשורים אליה, איזה ציוד שייך אליה, מה מתקלקל בה ואיך בודקים.</p>
+      <p class="lead">לחץ על כל שכבה בפירמידה וקבל הסבר מלא: מה השכבה עושה, אילו פרוטוקולים פועלים בה — רשימה מורחבת עם הסבר לכל פרוטוקול, אילו פורטים קשורים אליה, איזה ציוד שייך אליה, מה מתקלקל בה ואיך בודקים.</p>
     </div>
     <aside class="hero-card">
       <b>איך לזכור את הסדר?</b>
@@ -176,12 +176,13 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
     </aside>
 
     <article class="detail" id="detail" aria-labelledby="detailTitle"></article>
+    <noscript><p class="note">המדריך האינטראקטיבי דורש JavaScript כדי לפתוח את כרטיסי השכבות.</p></noscript>
   </div>
 
 
   <section class="panel proto-overview" aria-labelledby="protoOverviewTitle">
-    <h2 id="protoOverviewTitle">איזה פרוטוקולים עובדים בכל שכבה?</h2>
-    <p>מבט־על על כל 7 השכבות. לחץ על שם שכבה או על פרוטוקול כדי לפתוח את הכרטיס המלא של השכבה, עם הסבר קצר לכל פרוטוקול. חלק מהפרוטוקולים יושבים בין שכבות — בכרטיס השכבה מצוין היכן בדיוק.</p>
+    <h2 id="protoOverviewTitle">אילו פרוטוקולים עובדים בכל שכבה?</h2>
+    <p>מבט־על של כל 7 השכבות. לחץ על שם שכבה או על פרוטוקול כדי לפתוח את הכרטיס המלא של השכבה, עם הסבר קצר לכל פרוטוקול. חלק מהפרוטוקולים יושבים בין שכבות — בכרטיס השכבה מצוין היכן בדיוק.</p>
     <div id="protoOverview"></div>
   </section>
   <div class="lower">
@@ -213,11 +214,11 @@ footer{color:var(--muted);text-align:center;margin-top:30px;font-size:.94rem}
       <h2>אבחון תקלות לפי שכבות</h2>
       <p><b>מלמטה למעלה (Bottom-Up)</b> — הכי טוב כשאין חיבור בכלל:</p>
       <ol>
-        <li>כבל / נורית Link / Wi-Fi מחובר?</li>
-        <li>יש MAC ותקשורת למתג? VLAN נכון?</li>
-        <li>יש IP, שער ו־Ping לראוטר ולאינטרנט?</li>
-        <li>הפורט פתוח? TCP מתחבר?</li>
-        <li>האפליקציה עצמה תקינה? DNS, תעודה, הרשאות?</li>
+        <li><b>שכבה 1:</b> כבל / נורית Link / Wi-Fi מחובר?</li>
+        <li><b>שכבה 2:</b> יש MAC ותקשורת למתג? VLAN נכון?</li>
+        <li><b>שכבה 3:</b> יש IP, שער ו־Ping לראוטר ולאינטרנט?</li>
+        <li><b>שכבה 4:</b> הפורט פתוח? TCP מתחבר?</li>
+        <li><b>שכבות 5–7:</b> האפליקציה עצמה תקינה? DNS, תעודה, הרשאות?</li>
       </ol>
     </section>
     <section class="panel">
@@ -266,7 +267,7 @@ var LAYERS=[
   ["RDP", "3389 / TCP+UDP", "שולחן עבודה מרוחק של Windows."],
   ["SNMP", "161–162 / UDP", "ניטור וניהול ציוד רשת: שאילתות בפורט 161 והתראות Trap ב־162."],
   ["NTP", "123 / UDP", "סנכרון שעון מדויק מול שרתי זמן — חשוב לתעודות, לוגים ואימות."],
-  ["Syslog", "514 / UDP", "שליחת לוגים מראוטרים, מתגים ושרתים לשרת לוגים מרכזי."],
+  ["Syslog", "514 / UDP+TCP", "שליחת לוגים מראוטרים, מתגים ושרתים לשרת לוגים מרכזי; ב־TLS בפורט 6514."],
   ["LDAP / LDAPS", "389 / 636 TCP", "גישה לספריית משתמשים כמו Active Directory; 636 מוצפן ב־TLS."],
   ["Kerberos", "88 / UDP+TCP", "אימות משתמשים בכרטיסים (Tickets) בארגונים, בלי לשלוח סיסמה ברשת."],
   ["RADIUS", "1812–1813 / UDP", "אימות והרשאות לכניסה ל־Wi-Fi ארגוני, VPN וציוד רשת."],
@@ -312,7 +313,7 @@ var LAYERS=[
  addr:"אין מיעון — פורמט וקידוד",unit:"Data",
  rules:[
   "<b>תרגום פורמטים:</b> ASCII מול UTF-8 מול EBCDIC, תמונות JPEG/PNG, וידאו MPEG, קול MP3.",
-  "<b>הצפנה ואבטחה:</b> TLS מצפין בתחילת החיבור עם מפתח סימטרי, אחרי אימות תעודה ומפתח ציבורי.",
+  "<b>הצפנה ואבטחה:</b> TLS מאמת תעודה, מסכם מפתחות הצפנה סימטריים בתחילת החיבור, ומצפין איתם את התוכן.",
   "<b>דחיסה:</b> gzip ו־Brotli מקטינים דפי אינטרנט לפני השליחה כדי לחסוך זמן ורוחב פס.",
   "<b>סריאליזציה:</b> JSON, XML, Protobuf, ASN.1 ו־XDR הופכים אובייקטים בזיכרון לרצף בייטים לשליחה.",
   "<b>אין פורטים משלה:</b> ההצפנה רוכבת על פורט השירות — HTTPS על 443, LDAPS על 636."
@@ -385,7 +386,7 @@ var LAYERS=[
   ["Checkpoint / Keepalive", "מנגנון", "נקודות סנכרון לחידוש העברה שנקטעה, ופעימות לשמירת שיחה חיה."]
  ],
  ports:[
-  ["137–139 / UDP+TCP","NetBIOS","שמות, דאטגרם ושיחה"],
+  ["137–139","NetBIOS","137–138 ב־UDP, ‏139 ב־TCP"],
   ["135 / TCP","RPC Endpoint Mapper","Windows RPC"],
   ["1723 / TCP","PPTP","VPN ישן, לא מומלץ"],
   ["1701 / UDP","L2TP","בדרך כלל עם IPsec"],
@@ -406,7 +407,7 @@ var LAYERS=[
 {
  n:4,he:"שכבת התעבורה",en:"Transport Layer",pdu:"Segment / Datagram",color:"#047857",cls:"l4",
  short:"מעבירה מידע מקצה לקצה בין אפליקציות, עם פורטים, אמינות ובקרת קצב.",
- overview:"שכבה 4 היא לב התקשורת מקצה לקצה. היא מחלקת את המידע למקטעים, ממספרת אותם, מוודאת שהכול הגיע בסדר הנכון בלי חוסרים (ב־TCP), ומנתבת כל מקטע לאפליקציה הנכונה בעזרת מספרי פורטים. כאן גם נקבע כמה מהר שולחים כדי לא להציף את המקבל או את הרשת.",
+ overview:"שכבה 4 היא לב התקשורת מקצה לקצה. היא מחלקת את המידע למקטעים, ממספרת אותם, מוודאת שהכול הגיע בסדר הנכון בלי חוסרים (ב־TCP), ומפנה כל מקטע לאפליקציה הנכונה בעזרת מספרי פורטים. כאן גם נקבע כמה מהר שולחים כדי לא להציף את המקבל או את הרשת.",
  addr:"מספרי פורטים 0–65535",unit:"Segment (TCP) / Datagram (UDP)",
  rules:[
   "<b>מיעון בפורטים:</b> כתובת IP מביאה למחשב, פורט מביא לאפליקציה. שילוב IP+פורט נקרא Socket.",
@@ -438,7 +439,7 @@ var LAYERS=[
   ["53","DNS","UDP בעיקר, TCP לגדול"],
   ["22 / 3389","SSH / RDP","ניהול מרחוק"],
   ["3306 / 5432","MySQL / PostgreSQL","מסדי נתונים"],
-  ["5060 / 16384+","SIP / RTP","איתות וקול VoIP"]
+  ["5060 / דינמי","SIP / RTP","SIP לאיתות; RTP לקול בפורטים דינמיים, למשל 16384 ומעלה"]
  ],
  devices:["חומת אש Stateful (Firewall)","Load Balancer שכבה 4","NAT / PAT בראוטר הביתי","שרת Proxy"],
  example:"דפדפן פותח חיבור TCP מהפורט הזמני 52341 אל פורט 443 בשרת. כל מקטע ממוספר; אם מקטע 5 אבד בדרך, המקבל לא מאשר אותו והשולח שולח אותו שוב. כך הדף מגיע שלם ובסדר, גם אם החבילות עברו דרכים שונות באינטרנט.",
@@ -463,7 +464,7 @@ var LAYERS=[
   "<b>שער ברירת מחדל:</b> כל מה שלא ברשת המקומית נשלח ל־Default Gateway, בדרך כלל הראוטר.",
   "<b>ניתוב:</b> כל נתב בודק טבלת ניתוב ובוחר את הדרך עם העלות הנמוכה ביותר ליעד.",
   "<b>TTL:</b> כל נתב מוריד 1 ממונה ה־TTL; באפס החבילה נזרקת כדי למנוע לולאות אינסופיות.",
-  "<b>פיצול:</b> חבילה גדולה מה־MTU מתפצלת (Fragmentation) או נדחית עם בקשה להקטין."
+  "<b>פיצול:</b> ב־IPv4 חבילה גדולה מה־MTU יכולה להתפצל (Fragmentation); ב־IPv6 רק השולח מפצל, ונתב דוחה חבילה גדולה מדי עם בקשה להקטין."
  ],
  protocols:[
   ["IPv4", "כתובות 32 ביט", "הכתובת המוכרת 192.168.1.10: חלק רשת + חלק מכשיר, לפי Subnet Mask."],
@@ -520,12 +521,12 @@ var LAYERS=[
   "<b>מניעת לולאות:</b> STP/RSTP חוסם מסלולים כפולים כדי למנוע סופת Broadcast."
  ],
  protocols:[
-  ["Ethernet — 802.3", "כבל / RJ45", "הרשת הקווית: מסגרות Frame, כתובות MAC, 100M עד 400G."],
+  ["Ethernet — 802.3", "כבל / RJ45", "הרשת הקווית: מסגרות Frame וכתובות MAC, ממהירויות של מגה־ביטים ועד מאות גיגה־ביט."],
   ["Wi-Fi — 802.11", "אלחוטי 2.4/5/6 GHz", "גישה אלחוטית עם CSMA/CA והצפנת WPA2/WPA3."],
   ["ARP", "EtherType 0x0806", "שואל ב־Broadcast מי בעל ה־IP ומקבל את ה־MAC שלו."],
   ["VLAN — 802.1Q", "תגית במסגרת", "מחלק מתג אחד לרשתות לוגיות נפרדות ומבודדות."],
   ["STP / RSTP / MSTP", "802.1D/w/s", "מונע לולאות במתגים על ידי חסימת מסלולים כפולים."],
-  ["LACP — 802.3ad", "איחוד לינקים", "מאחד כמה כבלים ללינק אחד מהיר ושריד בין מתגים."],
+  ["LACP — 802.1AX", "איחוד לינקים", "מאחד כמה כבלים ללינק אחד מהיר ושריד בין מתגים."],
   ["LLDP / CDP", "גילוי שכנים", "מתגים וטלפוני IP מגלים מי מחובר אליהם ובאיזה פורט."],
   ["802.1X", "אימות גישה", "בודק משתמש/מכשיר לפני כניסה לרשת הארגונית, עם RADIUS."],
   ["MACsec — 802.1AE", "הצפנת מסגרות", "מצפין תקשורת בין מתגים ומכשירים בשכבה 2."],
@@ -565,7 +566,7 @@ var LAYERS=[
  addr:"אין מיעון — רק אות",unit:"Bits (0 / 1)",
  rules:[
   "<b>המרת ביטים לאות:</b> חשמל בנחושת, אור בסיב, רדיו באוויר. קידודים כמו NRZ, Manchester ו־PAM.",
-  "<b>מרחק ומהירות:</b> כבל נחושת עד 100 מטר; ככל שמהיר יותר — מרחק קצר יותר או כבל טוב יותר.",
+  "<b>מרחק ומהירות:</b> כבל Ethernet מנחושת עד 100 מטר; ככל שמהיר יותר — מרחק קצר יותר או כבל טוב יותר.",
   "<b>דופלקס:</b> Full-Duplex שולח ומקבל יחד; Half-Duplex בתורות עם סיכון להתנגשות.",
   "<b>משא ומתן אוטומטי:</b> Auto-Negotiation מסכם מהירות ודופלקס בין שני הצדדים.",
   "<b>הפרעות:</b> כבלי חשמל, מנועים וקירות פוגעים באות; סיכוך וזוגות שזורים מפחיתים רעש.",
@@ -593,9 +594,9 @@ var LAYERS=[
  ],
  ports:[
   ["אין פורטים לוגיים","רק מחברים פיזיים","RJ45, LC, SC, SFP"],
-  ["Cat5e","עד 1Gbps · 100 מטר","המינימום לבית היום"],
-  ["Cat6","1Gbps · 100 מטר","10Gbps עד כ־55 מטר"],
-  ["Cat6a","10Gbps · 100 מטר","מסוכך, עבה יותר"],
+  ["Cat5e","1Gbps · 100 מטר","וגם 2.5Gbps עד 100 מטר"],
+  ["Cat6","1Gbps · 100 מטר","5Gbps עד 100 מטר; 10Gbps עד כ־55 מטר"],
+  ["Cat6a","10Gbps · 100 מטר","עבה יותר, לרוב מסוכך"],
   ["סיב SMF","קילומטרים רבים","חד־אופני, צהוב"],
   ["סיב MMF","מאות מטרים","רב־אופני, כתום/טורקיז"],
   ["Wi-Fi 2.4GHz","מרחק גדול, מהירות נמוכה","עמוס בהפרעות"],
@@ -655,7 +656,7 @@ function select(n,mode){
    '</div>'+
    '<div class="detail-body">'+
      '<section class="block"><h3>מה השכבה עושה?</h3><p>'+L.overview+'</p></section>'+
-     '<section class="block proto-block"><h3>הפרוטוקולים שעובדים בשכבה '+L.n+'<span class="proto-count">'+L.protocols.length+' פרוטוקולים</span></h3><p class="proto-intro">רשימה מלאה ומפורטת — לכל פרוטוקול: השם, הפורט או התקן, והסבר קצר מה הוא עושה.</p>'+cards(L.protocols)+'</section>'+
+     '<section class="block proto-block"><h3>הפרוטוקולים שעובדים בשכבה '+L.n+'<span class="proto-count">'+L.protocols.length+' פרוטוקולים</span></h3><p class="proto-intro">רשימה מורחבת ומפורטת — לכל פרוטוקול: השם, הפורט או התקן, והסבר קצר מה הוא עושה.</p>'+cards(L.protocols)+'</section>'+
      '<section class="block"><h3>החוקים והתפקידים</h3>'+list(L.rules)+'</section>'+
      '<section class="block"><h3>פורטים קשורים</h3>'+ports(L.ports)+
        '<p style="margin-top:12px">תזכורת: פורטי TCP/UDP שייכים רשמית לשכבה 4, אבל הם מזהים את השירות שפועל בשכבות שמעליה.</p></section>'+
@@ -692,7 +693,7 @@ function pairsText(items){return items.map(function(x){return x.join(' ');}).joi
 function norm(s){
   return s.toLowerCase().replace(/<[^>]+>/g,' ')
     .replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ')
-    .replace(/[־–—\-_\/]+/g,' ').replace(/\s+/g,' ').trim();
+    .replace(/[־–—\-_\/]+/g,' ').replace(/\bwi fi\b/g,'wifi').replace(/\s+/g,' ').trim();
 }
 function compact(s){return norm(s).replace(/[^a-z0-9֐-׿]/g,'');}
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
@@ -767,7 +768,7 @@ function numericScore(L,q){
     var p=ranges[i].split(/\s*[–—-]\s*/);
     if(Number(p[1])-Number(p[0])<=100 && num>=Number(p[0]) && num<=Number(p[1]))return 20;
   }
-  if(numTokenIn(q,L._restRaw))return 6;
+  if(q!=='0' && numTokenIn(q,L._restRaw))return 6;
   return 0;
 }
 function layerScore(L,q){
@@ -777,6 +778,13 @@ function layerScore(L,q){
   if(/^\d+$/.test(q))return numericScore(L,q);
   var terms=norm(q).split(' ').filter(Boolean);
   var total=0;
+  if(terms.length===1){
+    L.protocols.forEach(function(pr){
+      var pn=norm(pr[0]);
+      if(pn===terms[0])total=Math.max(total,30);
+      else if(pn.indexOf(terms[0]+' ')===0)total=Math.max(total,10);
+    });
+  }
   for(var i=0;i<terms.length;i++){
     var t=terms[i];
     var best=/^\d+$/.test(t)?numericScore(L,t):Math.max(
